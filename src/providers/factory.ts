@@ -10,6 +10,7 @@ import { OpenAIProvider } from './openai';
 import { AzureOpenAIProvider } from './azure-openai';
 import { OllamaProvider } from './ollama';
 import { ClaudeProvider } from './claude';
+import { XAIProvider } from './xai';
 
 /**
  * Provider registry that manages all available providers
@@ -225,6 +226,24 @@ export class ProviderFactory {
       this.registry.register(claudeProvider);
     }
 
+    // xAI Grok. Not Groq. OpenAI-compatible chat completions.
+    // Default model grok-4.7 and base URL are from docs.x.ai.
+    const xaiApiKey = (config.get<string>('xai.apiKey') || process.env.XAI_API_KEY || '').trim();
+    const xaiModel = config.get<string>('xai.model') || 'grok-4.7';
+    const xaiBaseUrl = config.get<string>('xai.baseUrl') || 'https://api.x.ai/v1';
+    const xaiTimeout = config.get<number>('xai.timeout') || 30000;
+    if (xaiApiKey.length > 0) {
+      const xaiProvider = new XAIProvider({
+        name: 'xAI Grok',
+        enabled: true,
+        timeout: xaiTimeout,
+        apiKey: xaiApiKey,
+        model: xaiModel,
+        baseUrl: xaiBaseUrl
+      });
+      this.registry.register(xaiProvider);
+    }
+
     // Set active provider from settings or use first configured
     const activeProviderType = config.get<string>('activeProvider');
     if (activeProviderType) {
@@ -257,6 +276,9 @@ export class ProviderFactory {
       
       case ProviderType.OLLAMA:
         return new OllamaProvider(config);
+
+      case ProviderType.XAI:
+        return new XAIProvider(config);
       
       default:
         throw new Error(`Unknown provider type: ${type}`);

@@ -84,7 +84,8 @@
             "openai",
             "azure-openai",
             "claude",
-            "ollama"
+            "ollama",
+            "xai"
           ],
           "default": "groq",
           "description": "Active LLM provider to use for prompt generation",
@@ -245,6 +246,32 @@
           "scope": "application",
           "minimum": 1000,
           "maximum": 60000
+        },
+        "promptCraft.xai.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "xAI API key for Grok. Not a Groq key. Create one at [console.x.ai](https://console.x.ai). `XAI_API_KEY` is used when this is empty.",
+          "scope": "application"
+        },
+        "promptCraft.xai.model": {
+          "type": "string",
+          "default": "grok-4.7",
+          "markdownDescription": "xAI model id. `grok-4.7` is the flagship named on [docs.x.ai models](https://docs.x.ai/developers/models). Set any id that page lists.",
+          "scope": "application"
+        },
+        "promptCraft.xai.baseUrl": {
+          "type": "string",
+          "default": "https://api.x.ai/v1",
+          "markdownDescription": "xAI OpenAI-compatible base URL. Chat completions are posted to `{baseUrl}/chat/completions` with `Authorization: Bearer`.",
+          "scope": "application"
+        },
+        "promptCraft.xai.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Timeout for xAI API requests in milliseconds.",
+          "scope": "application",
+          "minimum": 1000,
+          "maximum": 120000
         },
         "promptCraft.telemetry.enabled": {
           "type": "boolean",
