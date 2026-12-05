@@ -43,6 +43,7 @@ export enum ProviderType {
   AZURE_OPENAI = 'azure-openai',
   CLAUDE = 'claude',
   OLLAMA = 'ollama',
+  XAI = 'xai',
   CUSTOM = 'custom'
 }
 

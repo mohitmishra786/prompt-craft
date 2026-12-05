@@ -42,12 +42,12 @@ Third, it generates and sanitizes your prompt:
 | :--- | :--- |
 | **Interactive Sidebar** | Preview, edit, and refine your generated prompts before copying. |
 | **Secret Redaction** | Automatically identifies and masks API keys and passwords. |
-| **Provider Fallback** | Tries your preferred LLM (Groq, OpenAI, Ollama) to refine the prompt. |
+| **Provider Fallback** | Tries your preferred LLM (Groq, xAI Grok, OpenAI, Claude, Ollama) to refine the prompt. |
 
 ## Quick Start
 
 1. **Install:** Search for "Prompt Craft Pro" in the VS Code Marketplace and click Install.
-2. **Configure:** Open Settings (`Cmd+,`), search for `Prompt Craft`, and select your **Active Provider**.
+2. **Configure:** Open Settings (`Cmd+,`), search for `Prompt Craft`, and select your **Active Provider**. For xAI Grok (not Groq), set `promptCraft.xai.apiKey` or `XAI_API_KEY`, then set the active provider to `xai`. The default model is `grok-4.7` and the default base URL is `https://api.x.ai/v1` (docs.x.ai). Calls go to `{baseUrl}/chat/completions` with `Authorization: Bearer`.
 3. **Generate:**
    - **Errors:** Click "Generate Error Prompt" in the sidebar when you hit a bug.
    - **Analysis:** Click "Analyze Project" to generate high-level planning prompts.
